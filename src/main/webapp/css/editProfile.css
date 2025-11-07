@@ -1,0 +1,128 @@
+/* === عمومی === */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eef2f7;
+}
+
+/* === باکس فرم === */
+form {
+    background-color: #fff;
+    padding: 35px 45px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    width: 360px;
+    text-align: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+form:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+h2 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 24px;
+}
+
+/* === ورودی‌ها === */
+label {
+    display: block;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+input[type="file"] {
+    border: none;
+}
+
+/* === دکمه‌ها === */
+button.btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-bottom: 10px;
+}
+
+button.btn:hover {
+    background-color: #0056b3;
+}
+
+a.btn-secondary {
+    display: inline-block;
+    width: 100%;
+    padding: 10px;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+a.btn-secondary:hover {
+    background-color: #565e64;
+}
+
+/* === پیش‌نمایش تصویر === */
+.profile-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-preview img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%; /* گرد */
+    border: 3px solid #ddd;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    background-color: #f8f8f8;
+    transition: transform 0.3s ease;
+}
+
+.profile-preview img:hover {
+    transform: scale(1.05);
+}
+
+/* === ریسپانسیو برای موبایل === */
+@media (max-width: 480px) {
+    form {
+        width: 90%;
+        padding: 25px;
+    }
+
+    .profile-preview img {
+        width: 100px;
+        height: 100px;
+    }
+}

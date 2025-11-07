@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta http-equiv='X-UA-Compatible' content='ie=edge'>
+    <title>Movies</title>
+    <link rel="stylesheet" href="/Arman_Abbasi_HW19_133v2_war/css/main.css">
+
+</head>
+<body>
+<h3></h3>
+<form action="/admin/movies" method='post'>
+    <label>Title:</label>
+    <input type='text' name='title' placeholder='Enter the title' required><br>
+
+    <label>Genre:</label>
+    <input type='text' name='genre' placeholder='Enter the genre' required><br>
+
+    <label>Duration (hours):</label>
+    <input type='number' step='0.1' name='duration' placeholder='Enter the duration'><br>
+
+    <label>Release Date:</label>
+    <input type='date' name='releaseDate' required><br>
+
+    <label>Rating (1–10):</label>
+    <input type='number' name='rating' min='1' max='10' required><br>
+
+    <input type='submit' value='Add Movie'>
+</form>
+</body>
+</html>

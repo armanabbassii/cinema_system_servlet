@@ -1,0 +1,207 @@
+package ir.maktabsharif.HW20.servlet;
+
+import ir.maktabsharif.HW20.Util.PasswordUtil;
+import ir.maktabsharif.HW20.model.User;
+import ir.maktabsharif.HW20.service.UserService;
+import ir.maktabsharif.HW20.service.UserServiceInterface;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
+
+import java.io.IOException;
+import java.util.Base64;
+
+@WebServlet("/editProfile")
+@MultipartConfig
+public class EditProfileServlet extends HttpServlet {
+
+    private UserServiceInterface userService;
+
+    @Override
+    public void init() throws ServletException {
+        this.userService = new UserService();
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession();
+        User currentUser = (User) session.getAttribute("user");
+
+        if (currentUser == null) {
+            resp.sendRedirect("login.jsp");
+            return;
+        }
+
+        String username = req.getParameter("username");
+        String email = req.getParameter("email");
+        String oldPassword = req.getParameter("oldPassword");
+        String newPassword = req.getParameter("newPassword");
+        String confirmPassword = req.getParameter("confirmPassword");
+
+        Part profilePart = req.getPart("profileImage");
+        if (profilePart != null && profilePart.getSize() > 0) {
+            byte[] imageBytes = profilePart.getInputStream().readAllBytes();
+            String base64Image = Base64.getEncoder().encodeToString(imageBytes);
+            currentUser.setProfileImage(base64Image);
+        }
+
+        currentUser.setUsername(username);
+        currentUser.setEmail(email);
+
+        if (oldPassword != null && !oldPassword.isEmpty() &&
+                newPassword != null && !newPassword.isEmpty() &&
+                confirmPassword != null && !confirmPassword.isEmpty()) {
+
+            if (!PasswordUtil.verifyPassword(oldPassword, currentUser.getPassword())) {
+                req.setAttribute("error", " Current password is incorrect.");
+                req.getRequestDispatcher("editprofile.jsp").forward(req, resp);
+                return;
+            }
+
+            if (!newPassword.equals(confirmPassword)) {
+                req.setAttribute("error", " New passwords do not match.");
+                req.getRequestDispatcher("editprofile.jsp").forward(req, resp);
+                return;
+            }
+
+            currentUser.setPassword(PasswordUtil.hashPassword(newPassword));
+        }
+
+        userService.update(currentUser);
+
+        session.setAttribute("user", currentUser);
+
+        req.setAttribute("message", " Profile updated successfully!");
+        req.getRequestDispatcher("editprofile.jsp").forward(req, resp);
+    }
+}
+----------
+package ir.maktabsharif.HW20.servlet;
+
+import ir.maktabsharif.HW20.Util.PasswordUtil;
+import ir.maktabsharif.HW20.model.User;
+import ir.maktabsharif.HW20.service.UserService;
+import ir.maktabsharif.HW20.service.UserServiceInterface;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
+
+import java.io.IOException;
+import java.util.Base64;
+
+@WebServlet("/editProfile")
+@MultipartConfig
+public class EditProfileServlet extends HttpServlet {
+
+    private UserServiceInterface userService;
+
+    @Override
+    public void init() throws ServletException {
+        this.userService = new UserService();
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession();
+        User currentUser = (User) session.getAttribute("user");
+
+        if (currentUser == null) {
+            resp.sendRedirect("login.jsp");
+            return;
+        }
+
+        String username = req.getParameter("username");
+        String email = req.getParameter("email");
+        String oldPassword = req.getParameter("oldPassword");
+        String newPassword = req.getParameter("newPassword");
+        String confirmPassword = req.getParameter("confirmPassword");
+
+        Part profilePart = req.getPart("profileImage");
+        if (profilePart != null && profilePart.getSize() > 0) {
+            byte[] imageBytes = profilePart.getInputStream().readAllBytes();
+            String base64Image = Base64.getEncoder().encodeToString(imageBytes);
+            currentUser.setProfileImage(base64Image);
+        }
+
+        currentUser.setUsername(username);
+        currentUser.setEmail(email);
+
+        if (oldPassword != null && !oldPassword.isEmpty() &&
+                newPassword != null && !newPassword.isEmpty() &&
+                confirmPassword != null && !confirmPassword.isEmpty()) {
+
+            if (!PasswordUtil.verifyPassword(oldPassword, currentUser.getPassword())) {
+                req.setAttribute("error", " Current password is incorrect.");
+                req.getRequestDispatcher("editprofile.jsp").forward(req, resp);
+                return;
+            }
+
+            if (!newPassword.equals(confirmPassword)) {
+                req.setAttribute("error", " New passwords do not match.");
+                req.getRequestDispatcher("editprofile.jsp").forward(req, resp);
+                return;
+            }
+
+            currentUser.setPassword(PasswordUtil.hashPassword(newPassword));
+        }
+
+        userService.update(currentUser);
+
+        session.setAttribute("user", currentUser);
+
+        req.setAttribute("message", " Profile updated successfully!");
+        req.getRequestDispatcher("editprofile.jsp").forward(req, resp);
+    }
+}
+<body>
+<% User user = (User) session.getAttribute("user");%>
+
+<div class="container">
+
+    <h2>Edit Profile</h2>
+
+    <form action="editProfile" method="post" enctype="multipart/form-data">
+        <div class="profile-preview">
+            <% if (user != null && user.getProfileImage() != null) { %>
+            <img src="data:image/png;base64,<%= user.getProfileImage() %>" alt="Profile Picture">
+            <% } else { %>
+            <img src="default-avatar.jpg" alt="Profile">
+            <% } %>       </div>
+
+        <label>Username</label>
+        <input type="text" name="username" value="<% user.getUsername(); %>" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="<% user.getEmail(); %>" required>
+
+
+
+        <label for="oldPassword">Old Password</label>
+        <input type="password" name="oldPassword">
+
+        <label for="newPassword">New Password</label>
+        <input type="password" name="newPassword">
+
+        <label for="confirmPassword">Confirm New Password</label>
+        <input type="password" name="confirmPassword">
+
+        <label>Profile Image</label>
+        <input type="file" name="profileImage" accept="image/*">
+
+        <button type="submit" class="btn">Save Changes</button>
+    </form>
+
+    <a href="dashboard.jsp" class="back-link">← Back to Dashboard</a>
+</div>
+
+</body>

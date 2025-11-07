@@ -1,0 +1,158 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f8fa;
+    margin: 0;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.movie-detail-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+.movie-detail-header {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.movie-detail-header img {
+    width: 300px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.movie-detail-header .info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.movie-detail-header .info p {
+    margin: 10px 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.movie-detail-header .info .avg-rating {
+    font-size: 1.4rem;
+    color: #007bff;
+    margin-top: 15px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 30px 0;
+}
+
+.comments-section {
+    margin-bottom: 40px;
+}
+
+.comments-section .comment-card {
+    background: #fafafa;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.comments-section .comment-card p {
+    margin: 5px 0;
+    color: #444;
+}
+
+.comments-section .comment-card .meta {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.comment-form {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.comment-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.comment-form select,
+.comment-form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.comment-form button.btn-primary {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.comment-form button.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.back-button {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-button a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+.back-button a:hover {
+    background-color: #5a6268;
+}
+.small-image {
+    max-width: 200px;
+    height: auto;
+    border-radius: 8px;
+}
+.text-center {
+    text-align: center;
+}
+.mb-3 {
+    margin-bottom: 1rem;
+}
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+.d-block {
+    display: block;
+}
